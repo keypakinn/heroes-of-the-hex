@@ -1,0 +1,179 @@
+{
+  "templateVersion": 1,
+  "base": {
+    "w": 600,
+    "h": 900
+  },
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:ital,wght@0,400;1,400&display=swap"
+  ],
+  "frame": "frame.png",
+  "art": {
+    "x": 28,
+    "y": 28,
+    "w": 412,
+    "h": 512,
+    "radius": 26
+  },
+  "fallback": {
+    "bg": "#E0C3FC",
+    "color": "#5A189A",
+    "column": "name"
+  },
+  "thumb": {
+    "hide": [
+      "ability",
+      "tip"
+    ]
+  },
+  "slots": [
+    {
+      "id": "hp",
+      "type": "number",
+      "column": "hp",
+      "x": 458,
+      "y": 78,
+      "w": 118,
+      "h": 80,
+      "font": {
+        "family": "Fredoka",
+        "weight": 600,
+        "italic": false,
+        "size": 54,
+        "min": 32
+      },
+      "color": "#240046",
+      "align": "center",
+      "valign": "middle",
+      "fit": "shrink"
+    },
+    {
+      "id": "move",
+      "type": "number",
+      "column": "move",
+      "x": 458,
+      "y": 228,
+      "w": 118,
+      "h": 80,
+      "font": {
+        "family": "Fredoka",
+        "weight": 600,
+        "italic": false,
+        "size": 54,
+        "min": 32
+      },
+      "color": "#240046",
+      "align": "center",
+      "valign": "middle",
+      "fit": "shrink"
+    },
+    {
+      "id": "cost",
+      "type": "number",
+      "column": "cost",
+      "x": 458,
+      "y": 378,
+      "w": 118,
+      "h": 80,
+      "font": {
+        "family": "Fredoka",
+        "weight": 600,
+        "italic": false,
+        "size": 54,
+        "min": 32
+      },
+      "color": "#240046",
+      "align": "center",
+      "valign": "middle",
+      "fit": "shrink"
+    },
+    {
+      "id": "kind",
+      "type": "badge",
+      "column": "kind",
+      "x": 458,
+      "y": 494,
+      "w": 118,
+      "h": 46,
+      "font": {
+        "family": "Kanit",
+        "weight": 400,
+        "italic": false,
+        "size": 26,
+        "min": 26
+      },
+      "color": "#FFFFFF",
+      "align": "center",
+      "valign": "middle",
+      "fit": "shrink",
+      "bg": "#240046",
+      "colors": {
+        "class": "#3A86FF",
+        "hero": "#240046",
+        "boss": "#D00000",
+        "creep": "#2D6A4F"
+      },
+      "radius": 23
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "column": "name",
+      "x": 52,
+      "y": 566,
+      "w": 496,
+      "h": 64,
+      "font": {
+        "family": "Fredoka",
+        "weight": 700,
+        "italic": false,
+        "size": 50,
+        "min": 30
+      },
+      "color": "#240046",
+      "align": "center",
+      "valign": "middle",
+      "fit": "shrink"
+    },
+    {
+      "id": "ability",
+      "type": "text",
+      "column": "ability",
+      "x": 48,
+      "y": 672,
+      "w": 504,
+      "h": 150,
+      "font": {
+        "family": "Kanit",
+        "weight": 400,
+        "italic": false,
+        "size": 28,
+        "min": 26
+      },
+      "color": "#240046",
+      "align": "left",
+      "valign": "top",
+      "fit": "wrap"
+    },
+    {
+      "id": "tip",
+      "type": "text",
+      "column": "tip",
+      "x": 48,
+      "y": 824,
+      "w": 504,
+      "h": 42,
+      "font": {
+        "family": "Kanit",
+        "weight": 400,
+        "italic": true,
+        "size": 26,
+        "min": 26
+      },
+      "color": "#9D4EDD",
+      "align": "left",
+      "valign": "middle",
+      "fit": "shrink"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การ์ดทั้งหมด · Heroes of the Hex</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="/card.css">
+<style>body{margin:0;padding:12px;background:#1A0B2E;color:#F7F1FF;font-family:Kanit,sans-serif}.full{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.full .ck-card{width:100%}.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.thumbs .ck-card{width:110px}#sum{margin-bottom:10px}</style>
+</head>
+<body class="ck-preview">
+<div id="sum">กำลังโหลด…</div>
+<div class="full" id="full"></div>
+<h3>แบบย่อ</h3>
+<div class="thumbs" id="thumbs"></div>
+<script src="/card.js"></script>
+<script>
+CardKit.load().then(async (cards) => {
+  for (const c of cards) { document.getElementById('full').appendChild(CardKit.render(c, { mode: 'full' })); document.getElementById('thumbs').appendChild(CardKit.render(c, { mode: 'thumb' })); }
+  await document.fonts.ready; await new Promise(r => setTimeout(r, 600));
+  const over = document.querySelectorAll('[data-overflow]').length;
+  const v = await (await fetch('/api/cards')).json();
+  const missing = [];
+  await Promise.all(cards.map(c => new Promise(res => { const i = new Image(); i.onload = res; i.onerror = () => { missing.push(c.id); res(); }; i.src = '/cards/art/' + c.id + '.webp?v=' + v.version; })));
+  document.getElementById('sum').textContent = `การ์ด ${cards.length} ใบ · ล้น ${over} · ไม่มีภาพ ${missing.length ? missing.join(', ') : 0} · เวอร์ชัน ${v.version}`;
+  document.body.dataset.done = '1'; document.body.dataset.over = over;
+});
+</script>
+</body>
+</html>

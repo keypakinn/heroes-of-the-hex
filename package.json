@@ -1,0 +1,18 @@
+{
+  "name": "heroes-of-the-hex",
+  "version": "1.0.0",
+  "description": "Heroes of the Hex — เกมกระดานหกเหลี่ยมออนไลน์ แย่งธง 2–6 คน",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/sim.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
