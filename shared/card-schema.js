@@ -20,6 +20,7 @@
       ability: { type: 'text', required: true, max: 120 },
       tip: { type: 'text', max: 60 },
       image: { type: 'text', internal: true },
+      token: { type: 'text', internal: true }, // [ใหม่ v1.1] ภาพตัวเต็มพื้นโปร่งใสบนกระดาน
     },
     secret: [],
     ids: KINDS,

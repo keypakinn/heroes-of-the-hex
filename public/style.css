@@ -43,7 +43,10 @@ h2{font-size:19px;margin:14px 0 8px;font-weight:500}
 .zoombar{display:flex;align-items:center;gap:8px;padding:0 10px;height:32px;font-size:13px}
 .zoombar input[type=range]{flex:1;min-height:0;padding:0;accent-color:var(--o)}
 .zoombar button{min-height:28px;font-size:12px;padding:0 8px}
-.boardwrap{position:relative;min-height:0;overflow:hidden;touch-action:none;border:3px solid transparent;border-radius:12px;margin:0 4px}
+.boardwrap{position:relative;min-height:0;overflow:hidden;touch-action:none;border:3px solid transparent;border-radius:12px;margin:0 4px;background:radial-gradient(ellipse at 50% 40%,#5A3F85,#3B2A5A 75%)}
+.boardwrap.shake{animation:bshake .32s}
+@keyframes bshake{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@media (prefers-reduced-motion:reduce){.boardwrap.shake{animation:none}}
 .boardwrap svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
 .unitbar{height:44px;max-height:44px;display:flex;align-items:center;gap:6px;padding:0 6px;font-size:13px;overflow:hidden}
 .unitbar .pic{width:34px;height:34px;border-radius:50%;flex:none;background:#3d2266 center/cover;border:2px solid #fff}
