@@ -383,7 +383,7 @@ class Room {
       u.paladinIn--;
       if (u.paladinIn <= 0) {
         u.paladinIn = CONFIG.PALADIN_EVERY;
-        for (const v of this.livingUnits()) if (this.allied(pid, v.owner) && (v === u || dist(v.pos, u.pos) === 1)) this.heal(v, CONFIG.PALADIN_HEAL);
+        for (const v of this.livingUnits()) if (this.allied(pid, v.owner) && (v === u || dist(v.pos, u.pos) === 1)) this.heal(v, CONFIG.PALADIN_HEAL, u.uid);
       }
     }
     if (p.afk) { this.endTurn(pid, true); return; } // R-12-06
@@ -544,7 +544,7 @@ class Room {
     return false;
   }
   reveal(u) { if (!u.stealth) return; u.stealth = false; u.stealthCd = CONFIG.STEALTH_COOLDOWN; this.emit({ t: 'reveal', uid: u.uid, cell: u.pos }); }
-  heal(u, amt) { const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + amt); if (u.hp > before) this.emit({ t: 'heal', uid: u.uid, amount: u.hp - before, cell: u.pos }, u.stealth ? this.visFor(u.owner) : null); }
+  heal(u, amt, src) { const before = u.hp; u.hp = Math.min(u.maxHp, u.hp + amt); if (u.hp > before) this.emit({ t: 'heal', uid: u.uid, src: src || null, amount: u.hp - before, cell: u.pos }, u.stealth ? this.visFor(u.owner) : null); }
   pickupFlag(u) { this.flag.holder = u.uid; u.armor = CONFIG.CARRIER_ARMOR; this.emit({ t: 'flag_pick', uid: u.uid, cell: u.pos }); } // R-7-101
   win(pid, reason) {
     if (this.phase !== 'PLAYING') return;
@@ -726,7 +726,7 @@ class Room {
     const t = this.unitById(a.target && a.target.uid || a.target);
     if (!t || !t.alive || !t.pos || !this.allied(pid, t.owner) || dist(t.pos, u.pos) > CONFIG.HEAL_RANGE) throw new GameError('BAD_TARGET', 'ฮีลได้เฉพาะพวกเดียวกันในระยะ 3');
     if (t.hp >= t.maxHp) throw new GameError('FULL_HP', 'เลือดเต็มแล้ว');
-    this.spend(pid, u.cost); this.local.actionUsed[u.uid] = true; this.heal(t, CONFIG.HEAL_AMOUNT);
+    this.spend(pid, u.cost); this.local.actionUsed[u.uid] = true; this.heal(t, CONFIG.HEAL_AMOUNT, u.uid);
   }
   doShield(pid, a) {
     const u = this.myUnit(pid, a.uid); if (u.cardId !== 'guardian') throw new GameError('BAD_UNIT');
@@ -756,7 +756,7 @@ class Room {
     if (nb) { this.reveal(nb); this.emit({ t: 'notice', text: 'พบ Nightblade ซ่อนอยู่', cell: nb.pos }); return; } // R-7-64 ไม่เสียอะไร
     this.spend(pid, u.cost); this.local.actionUsed[u.uid] = true;
     this.traps.push({ cell: k, owner: pid });
-    this.emit({ t: 'trap_set', cell: c, pid }, this.visFor(pid));
+    this.emit({ t: 'trap_set', uid: u.uid, cell: c, pid }, this.visFor(pid));
     this.emit({ t: 'notice', text: this.players.get(pid).name + ' วางกับดัก' });
   }
   hero(pid) { return this.units.find(u => u.owner === pid && u.kind === 'hero'); }
@@ -797,7 +797,7 @@ class Room {
       if (!placed.length) return;
       pay(); const wid = 'w' + this.fxSeq;
       for (const c of placed) this.walls.set(key(...c), { owner: pid, turnsLeft: CONFIG.WALL_TURNS + 1, wid }); // +1: นับลดตอนจบเทิร์นที่สร้างด้วย
-      this.emit({ t: 'wall', cells: placed });
+      this.emit({ t: 'wall', uid: h.uid, cells: placed });
     } else if (id === 'hunter') {
       pay();
       for (const u of this.livingUnits()) if (u.stealth && !this.allied(pid, u.owner) && dist(u.pos, h.pos) <= CONFIG.HUNTER_REVEAL_RANGE) this.reveal(u);
@@ -805,7 +805,7 @@ class Room {
     } else if (id === 'hexbinder') {
       const t = this.unitById(a.target && a.target.uid || a.target);
       if (!t || !t.alive || !t.pos || !this.canSee(pid, t) || this.allied(pid, t.owner) || dist(t.pos, h.pos) > CONFIG.BIND_RANGE) throw new GameError('BAD_TARGET', 'ตรึงตัวนี้ไม่ได้');
-      pay(); t.rooted = Math.max(t.rooted, 1); this.emit({ t: 'bind', uid: t.uid, cell: t.pos });
+      pay(); t.rooted = Math.max(t.rooted, 1); this.emit({ t: 'bind', uid: t.uid, src: h.uid, cell: t.pos });
     } else if (id === 'soulkeeper') {
       const d = this.unitById(a.unitId); const to = this.cell(a.to);
       if (!d || d.owner !== pid || d.alive || d.kind !== 'class') throw new GameError('BAD_TARGET', 'เลือกหน่วยทั่วไปที่ตายแล้ว');
@@ -813,7 +813,7 @@ class Room {
       const nb = this.hiddenEnemyNB(pid, key(...to)); if (nb) { this.reveal(nb); this.emit({ t: 'notice', text: 'พบ Nightblade ซ่อนอยู่', cell: nb.pos }); return; }
       pay(); Object.assign(d, { alive: true, pos: to.slice(), hp: d.maxHp, respawnIn: 0, protected: false, rooted: 0, slowed: 0, diedOwnTurn: false });
       this.local.moveUsed[d.uid] = 0; this.local.actionUsed[d.uid] = false;
-      this.emit({ t: 'revive', uid: d.uid, cell: to });
+      this.emit({ t: 'revive', uid: d.uid, src: h.uid, cell: to });
     } else if (id === 'commander') {
       pay(); p.energy += CONFIG.COMMANDER_ENERGY; this.emit({ t: 'rally', uid: h.uid, cell: h.pos });
     } else throw new GameError('BAD_REQUEST');
